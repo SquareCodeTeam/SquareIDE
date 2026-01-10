@@ -11,10 +11,9 @@ val verCode by extra(1)
 val verName by extra("0.0.1")
 val androidTargetSdkVersion by extra(35)
 val androidMinSdkVersion by extra(29)
-val androidBuildToolsVersion by extra("35.0.0")
+val androidBuildToolsVersion by extra("35.0.1")
 val androidCompileSdkVersion by extra(35)
-val androidSourceCompatibility by extra(JavaVersion.VERSION_17)
-val androidTargetCompatibility by extra(JavaVersion.VERSION_17)
+val jvmTarget by extra(JavaVersion.VERSION_17)
 
 subprojects {
     plugins.withType(AndroidBasePlugin::class.java) {
@@ -32,15 +31,15 @@ subprojects {
             }
 
             compileOptions {
-                sourceCompatibility = androidSourceCompatibility
-                targetCompatibility = androidTargetCompatibility
+                sourceCompatibility = jvmTarget
+                targetCompatibility = jvmTarget
             }
         }
     }
     plugins.withType(JavaPlugin::class.java) {
         extensions.configure(JavaPluginExtension::class.java) {
-            sourceCompatibility = androidSourceCompatibility
-            targetCompatibility = androidTargetCompatibility
+            sourceCompatibility = jvmTarget
+            targetCompatibility = jvmTarget
         }
     }
 }
